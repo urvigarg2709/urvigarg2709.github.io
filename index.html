@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urvi Garg Portfolio</title>
+<meta name="description" content="Urvi Garg, Technical Support professional in ERP and application support, SQL and IT Service Management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE light, minimal, friendly-professional; few words, lots of air
+   IDEA a clean personal site: short intro, numbers at a glance, cards instead of paragraphs
+   PICTURE a large initials avatar on a soft blue disc with skill badges floating around it
+   COLOUR white ground, ink #0f172a, royal blue #2453ff, pale blue fields #eef2ff, coral #ff6b4a for one highlight
+   TYPE Manrope 800 display + Manrope text
+   LAYOUT laptop: intro left, avatar right, stats strip under; phone: avatar, intro, stats stacked */
+:root{color-scheme:light;--bg:#ffffff;--ink:#0f172a;--soft:#516079;--line:#e4e8f1;--blue:#2453ff;--tint:#eef2ff;--coral:#ff6b4a;--card:#ffffff}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1140px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.tinted{background:var(--tint)}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px max(5vw,16px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px;color:var(--ink);text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--blue)}
+.links{display:flex;gap:4px 22px;flex-wrap:wrap}
+.links a{position:relative;color:var(--soft);text-decoration:none;font-weight:600;font-size:15px;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--blue);transition:width .25s}
+.links a:hover{color:var(--ink)}.links a:hover::after{width:100%}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.05;letter-spacing:-.03em;margin:0;font-weight:800}
+h2{font-size:clamp(30px,4vw,40px);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;line-height:1.3;margin:0;font-weight:700}
+p{margin:0}
+.lead{color:var(--soft);font-size:18px;max-width:52ch;margin-top:18px}
+.sub{color:var(--soft);margin-bottom:36px;max-width:60ch}
+.hi{display:inline-block;color:var(--soft);font-weight:600;margin-bottom:10px}
+.rot{display:block;color:var(--blue);min-height:1.15em}
+.rot span{display:inline-block;animation:up .5s ease}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;font-weight:700;text-decoration:none;border:1.5px solid var(--line);color:var(--ink);background:#fff;transition:transform .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 8px 20px rgba(36,83,255,.15)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.avatar{position:relative;aspect-ratio:1;max-width:400px;width:100%;margin:0 auto}
+.disc{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 30% 25%,#5a7dff,#2453ff 60%,#1739c4);display:grid;place-items:center;box-shadow:0 30px 60px rgba(36,83,255,.25)}
+.disc span{color:#fff;font-size:clamp(72px,11vw,120px);font-weight:800;letter-spacing:-.04em}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px dashed #c9d4ff;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge{position:absolute;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(15,23,42,.08);white-space:nowrap;animation:float 4s ease-in-out infinite}
+.badge i{font-style:normal;color:var(--coral);margin-right:6px}
+.b1{top:6%;left:-2%}.b2{top:42%;right:-6%;animation-delay:1.2s}.b3{bottom:4%;left:6%;animation-delay:2.4s}
+@keyframes float{50%{transform:translateY(-10px)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:56px}
+.stat{border:1px solid var(--line);border-radius:16px;padding:20px 22px;background:#fff}
+.stat b{display:block;font-size:clamp(30px,4vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--blue);line-height:1.1}
+.stat span{color:var(--soft);font-size:14px;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(15,23,42,.08);border-color:#cdd7ff}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--tint);display:grid;place-items:center;margin-bottom:18px}
+.ico svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card p{color:var(--soft);margin-top:8px;font-size:15px}
+.tl{position:relative;display:grid;gap:20px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:#cdd7ff}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-31px;top:30px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.job.now::before{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 6px rgba(255,107,74,.18)}
+.jh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.date{color:var(--soft);font-weight:600;font-size:14px;white-space:nowrap}
+.co{color:var(--blue);font-weight:600;font-size:15px;margin-top:2px}
+.pill{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:#fff1ed;color:#d9441f;font-size:12px;font-weight:700;vertical-align:2px}
+.pts{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.pts li{position:relative;padding-left:22px;color:var(--soft);font-size:15px}
+.pts li::before{content:"";position:absolute;left:2px;top:9px;width:8px;height:8px;border-radius:2px;background:var(--blue);transform:rotate(45deg)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#fff}
+.ptxt{padding:clamp(24px,4vw,40px)}
+.pleft{background:linear-gradient(135deg,#eef2ff,#dfe7ff)}
+.ptitle{font-size:32px;letter-spacing:-.02em}
+.pdesc{color:var(--ink);font-size:17px;margin-top:16px;max-width:46ch}
+.note{color:var(--soft);font-size:13px;margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{padding:6px 12px;border-radius:8px;background:var(--tint);color:#1c3bb8;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s,color .2s}
+.tag:hover{background:var(--blue);color:#fff}
+.sk h3{margin-bottom:4px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.big{font-size:44px;font-weight:800;color:var(--blue);line-height:1;margin-top:16px}
+.big small{font-size:16px;color:var(--soft);font-weight:600}
+.contact{text-align:center;max-width:680px;margin:0 auto}
+.contact .cta{justify-content:center}
+.cinfo{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin-top:26px;color:var(--soft);font-weight:600}
+.cinfo a{overflow-wrap:anywhere}
+footer{padding:26px max(5vw,16px);border-top:1px solid var(--line);color:var(--soft);font-size:14px;text-align:center}
+@media(max-width:900px){.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.avatar{order:-1;max-width:280px}.proj,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.links{gap:2px 14px}.links a{font-size:14px}.b2{right:-2%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">Urvi<b>.</b></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#project">Project</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="hi">Hi, I'm Urvi Garg</span>
+        <h1>I keep business applications <span class="rot" id="rot"><span>running smoothly.</span></span></h1>
+        <p class="lead">Technical Support professional at Bharti Airtel, working across ERP support, SQL and IT service management.</p>
+        <div class="cta">
+          <a class="btn main" href="#contact">Contact me</a>
+          <a class="btn" href="#experience">View my work</a>
+        </div>
+      </div>
+      <div class="avatar" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="disc"><span>UG</span></div>
+        <div class="badge b1"><i>●</i>ERP Support</div>
+        <div class="badge b2"><i>●</i>SQL</div>
+        <div class="badge b3"><i>●</i>ITSM</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b data-n="1" data-s="+ yr">1+ yr</b><span>Full-time experience</span></div>
+      <div class="stat"><b data-n="20" data-s="%">20%</b><span>Faster issue resolution</span></div>
+      <div class="stat"><b data-n="3" data-s=" roles">3 roles</b><span>Across 2 companies</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band tinted" id="about">
+  <div class="wrap">
+    <h2>What I do</h2>
+    <p class="sub">I help business teams keep their systems reliable and their data accurate.</p>
+    <div class="grid3">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h10M7 13h6"/></svg></div><h3>ERP &amp; application support</h3><p>Resolving functional and technical issues for business users.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>SQL &amp; data analysis</h3><p>Queries for validation, reconciliation and reporting.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>IT service management</h3><p>Incidents, changes and root cause analysis within SLA.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="sub">Where I've worked so far.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="project">
+  <div class="wrap">
+    <h2>Featured project</h2>
+    <p class="sub">Something I built outside work. It's live, so you can try it.</p>
+    <div class="proj">
+      <div class="ptxt pleft">
+        <h3 class="ptitle">AyurSetu</h3>
+        <p class="co">Ayurveda health &amp; wellness web app</p>
+        <p class="pdesc">AyurSetu brings Ayurveda online. People can explore Ayurvedic remedies, learn about wellness practices and connect with Ayurvedic practitioners, all in one simple web app.</p>
+        <div class="cta" style="margin-top:26px">
+          <a class="btn main" href="https://ayursetu-za5j.onrender.com/">View live project ↗</a>
+          <a class="btn" href="https://github.com/urvigarg2709">GitHub</a>
+        </div>
+        <p class="note">Hosted on Render. The first load can take a few seconds.</p>
+      </div>
+      <div class="ptxt">
+        <h3>How I built it</h3>
+        <ul class="pts">
+          <li>Full-stack web app built with Python and Flask</li>
+          <li>Normalized MySQL database with optimized SQL queries</li>
+          <li>REST APIs for user login, remedy search and practitioner details</li>
+          <li>Input validation, testing and debugging for reliable performance</li>
+        </ul>
+        <div class="tags" id="ptags"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Tools and areas I work with.</p>
+    <div class="grid3" id="skills-grid"></div>
+  </div>
+</section>
+
+<section class="band tinted">
+  <div class="wrap two">
+    <div class="card">
+      <h3>Education</h3>
+      <p style="margin-top:10px;font-weight:600">Thapar Institute of Engineering and Technology</p>
+      <p style="color:var(--soft)">B.E. Electronics &amp; Communication · 2021 – 2025</p>
+    </div>
+    <div class="card">
+      <h3>Leadership</h3>
+      <p style="margin-top:10px;font-weight:600">Executive Committee Member, Urja, TIET</p>
+      <p style="color:var(--soft)">Dec 2024 – Mar 2025</p>
+      <p style="color:var(--soft);margin-top:12px">Led student mentorship pairings across colleges for the Urja committee.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="contact">
+    <h2>Let's work together</h2>
+    <p class="lead" style="margin:14px auto 0">Open to application support, ERP and ITSM roles.</p>
+    <div class="cta">
+      <a class="btn main" href="mailto:urvigarg009@gmail.com">Email me</a>
+      <button class="btn" id="copyMail" type="button">Copy email</button>
+      <a class="btn" href="https://www.linkedin.com/in/urvi-garg-071a8b248">LinkedIn</a>
+    </div>
+    <div class="cinfo">
+      <span>urvigarg009@gmail.com</span>
+      <span>+91 9501249299</span>
+      <a href="https://github.com/urvigarg2709">github.com/urvigarg2709</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Urvi Garg</footer>
+
+<script>
+{
+const jobs=[
+  {now:true,when:"Apr 2026 – Present",role:"Technical Support",co:"Bharti Airtel Ltd.",pts:["ERP and application support for business users","SQL queries for data validation, reconciliation and reporting","Incident and change management within SLA"]},
+  {when:"Nov 2025 – Apr 2026",role:"Associate Software Engineer",co:"Qspear Consultancy Service Pvt. Ltd.",pts:["Built and supported AI-driven automation solutions","Turned business requirements into technical solutions"]},
+  {when:"Jan 2025 – May 2025",role:"Intern",co:"Bharti Airtel Ltd.",pts:["Analyzed network KPIs for Fixed Wireless Access (FWA)","Cut issue resolution time by 20%"]}
+];
+document.getElementById('tl').innerHTML=jobs.map(j=>`<div class="job card${j.now?' now':''}"><div class="jh"><h3>${j.role}${j.now?'<span class="pill">Current</span>':''}</h3><span class="date">${j.when}</span></div><div class="co">${j.co}</div><ul class="pts">${j.pts.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('');
+
+const tag=t=>`<span class="tag">${t}</span>`;
+document.getElementById('ptags').innerHTML=["Python","Flask","MySQL","REST APIs","HTML","CSS","JavaScript","Git"].map(tag).join('');
+
+const skills=[
+  ["Languages",["Python","SQL","PL/SQL","C++","JavaScript"]],
+  ["Databases",["Oracle","MySQL","Joins","Subqueries","Window Functions"]],
+  ["ERP",["ERP Systems","SAP Fundamentals"]],
+  ["IT Service Management",["Incident","Problem","Change","SLA Monitoring","Root Cause Analysis"]],
+  ["Application Support",["Troubleshooting","Backend Support","Data Reconciliation"]],
+  ["Web & Tools",["Flask","REST APIs","HTML","CSS","Git","MS Excel"]]
+];
+document.getElementById('skills-grid').innerHTML=skills.map(([h,l])=>`<div class="card sk"><h3>${h.replace('&','&amp;')}</h3><div class="tags" style="margin-top:14px">${l.map(tag).join('')}</div></div>`).join('');
+
+const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const words=["running smoothly.","accurate with SQL.","resolved within SLA."];
+const rot=document.getElementById('rot');let wi=0;
+if(!reduce){setInterval(()=>{wi=(wi+1)%words.length;rot.innerHTML=`<span>${words[wi]}</span>`},2600);}
+
+if(!reduce){
+  document.querySelectorAll('.stat b').forEach(el=>{
+    const n=parseFloat(el.dataset.n),suf=el.dataset.s,dec=String(el.dataset.n).includes('.')?2:0;
+    const t0=performance.now(),dur=1200;
+    const step=t=>{const k=Math.min(1,(t-t0)/dur),v=n*(1-(1-k)**3);el.textContent=(k<1?v.toFixed(dec):el.dataset.n)+suf;if(k<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  });
+}
+
+const btn=document.getElementById('copyMail');
+btn.addEventListener('click',()=>{
+  const done=t=>{btn.textContent=t;setTimeout(()=>btn.textContent='Copy email',1800)};
+  try{navigator.clipboard.writeText('urvigarg009@gmail.com').then(()=>done('Copied!'),()=>done('Copy failed'))}catch(e){done('Copy failed')}
+});
+}
+</script>
+</body>
+</html>
